@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Space Wars 2077",
+    "price": 39.99,
+    "image": "/images/space.jpg"
+  },
+  {
+    "name": "Resident Nightmare",
+    "price": 49.99,
+    "image": "/images/resident.jpg"
+  },
+  {
+    "name": "Cyber Adventure",
+    "price": 29.99,
+    "image": "/images/cyber.jpg"
+  }
+]

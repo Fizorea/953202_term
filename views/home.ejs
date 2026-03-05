@@ -32,7 +32,7 @@
     <button class="hero-arrow left" onclick="prevSlide()">&#10094;</button>
 
     <div class="hero-wrapper" id="heroWrapper">
-        <% games.forEach(function(game) { %>
+        <% featured.forEach(function(game) { %>
     <div class="hero-slide">
         <div class="hero-left">
             <img src="<%= game.image %>" alt="<%= game.name %>">
@@ -58,7 +58,7 @@
         <button class="carousel-arrow left">&#10094;</button>
 
         <div class="carousel-track">
-            <% games.forEach(function(game) { %>
+            <% recommended.forEach(function(game) { %>
                 <div class="game-card">
                     <div class="game-thumb">
                         <img src="<%= game.image %>" alt="<%= game.name %>" />
@@ -83,7 +83,7 @@
         <button class="carousel-arrow left" onclick="prevNew()">&#10094;</button>
 
         <div class="carousel-track" id="newTrack">
-            <% games.forEach(function(game) { %>
+            <% newGames.forEach(function(game) { %>
                 <div class="game-card">
                     <div class="game-thumb">
                         <img src="<%= game.image %>" alt="<%= game.name %>">
@@ -102,13 +102,13 @@
 
     <!-- TRENDING -->
     <div class="section">
-    <h2>New Games</h2>
+    <h2>Trending Games</h2>
 
     <div class="carousel-container">
         <button class="carousel-arrow left" onclick="prevTrending()">&#10094;</button>
 
         <div class="carousel-track" id="trendingTrack">
-            <% games.forEach(function(game) { %>
+            <% trending.forEach(function(game) { %>
                 <div class="game-card">
                     <div class="game-thumb">
                         <img src="<%= game.image %>" alt="<%= game.name %>">

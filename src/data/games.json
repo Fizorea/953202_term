@@ -33,5 +33,10 @@
     "name": "Devil Maycry",
     "price": 29.99,
     "image": "/images/cyber.jpg"
+  },
+  {
+    "name": "Elden Ring",
+    "price": 59.99,
+    "image": "/images/eldenring.jpg"
   }
 ]
