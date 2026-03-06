@@ -13,10 +13,5 @@
     "name": "Roblox",
     "price": 29.99,
     "image": "/images/cyber.jpg"
-  },
-  {
-    "name": "Resident Nightmare",
-    "price": 49.99,
-    "image": "/images/resident.jpg"
   }
 ]
