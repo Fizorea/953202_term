@@ -73,9 +73,9 @@
             <span>$<%= total.toFixed(2) %></span>
         </div>
 
-        <a href="/pending">
-            <button class="buy-btn">Place Order</button>
-        </a>
+        <form action="/complete-order" method="POST">
+            <button type="submit" class="buy-btn">Place Order</button>
+        </form>
 
     </div>
 

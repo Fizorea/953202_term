@@ -52,9 +52,11 @@
                     $<%= game.price %>
                 </div>
 
-                <button class="buy-button">
-                    Add to cart
-                </button>
+                <form action="/detail/<%= gameId %>/add-to-cart" method="POST">
+                    <button type="submit" class="buy-button">
+                        Add to cart
+                    </button>
+                </form>
 
             </div>
 
