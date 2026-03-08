@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Purchase Complete</title>
+<link rel="stylesheet" href="/css/success_style.css">
+</head>
+
+<body>
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="checkmark">✔</div>
+
+        <h1>Thank You for Your Purchase!</h1>
+
+        <p>Your payment was successful.</p>
+
+        <div class="game-box">
+            <img src="<%= game.image %>" alt="game">
+            <div>
+                <h3><%= game.name %></h3>
+                <p>$<%= game.price %></p>
+            </div>
+        </div>
+
+        <a href="/" class="home-btn">Back to Store</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

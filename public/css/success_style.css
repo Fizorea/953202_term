@@ -1,0 +1,65 @@
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#121212;
+    color:white;
+}
+
+.success-container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.success-card{
+    background:#1c1c1c;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    width:400px;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.checkmark{
+    font-size:60px;
+    color:#4CAF50;
+    margin-bottom:15px;
+}
+
+.success-card h1{
+    margin-bottom:10px;
+}
+
+.success-card p{
+    color:#cfcfcf;
+}
+
+.game-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin:25px 0;
+    background:#262626;
+    padding:15px;
+    border-radius:8px;
+}
+
+.game-box img{
+    width:60px;
+    border-radius:6px;
+}
+
+.home-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 20px;
+    background:#3a3a3a;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.home-btn:hover{
+    background:#555;
+}

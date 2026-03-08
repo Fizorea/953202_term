@@ -1,0 +1,114 @@
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#121212;
+    color:#e5e5e5;
+}
+
+.checkout-container{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT SIDE */
+
+.payment-methods{
+    flex:2;
+    background:#181818;
+    padding:40px;
+}
+
+.payment-methods h2{
+    margin-bottom:30px;
+    color:#ffffff;
+}
+
+/* payment option */
+
+.method{
+    border:1px solid #2c2c2c;
+    padding:18px;
+    border-radius:8px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    background:#202020;
+    transition:all 0.2s ease;
+}
+
+.method:hover{
+    border-color:#555;
+    background:#262626;
+}
+
+.method input{
+    accent-color:#888;
+}
+
+/* RIGHT SIDE */
+
+.order-summary{
+    flex:1;
+    background:#151515;
+    padding:30px;
+    border-left:1px solid #2c2c2c;
+}
+
+.order-summary h3{
+    color:white;
+}
+
+/* game info */
+
+.game-info{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.game-img{
+    width:70px;
+    border-radius:6px;
+}
+
+/* prices */
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    color:#cfcfcf;
+}
+
+.total{
+    font-weight:bold;
+    font-size:18px;
+    color:white;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #2c2c2c;
+    margin:20px 0;
+}
+
+/* button */
+
+.buy-btn{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    background:#3a3a3a;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.buy-btn:hover{
+    background:#505050;
+}

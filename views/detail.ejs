@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title><%= game.name %></title>
+<link rel="stylesheet" href="/css/detail_style.css">
+</head>
+
+<body>
+
+<div class="detail-container">
+
+    <!-- Banner -->
+    <div class="detail-banner">
+        <img src="<%= game.image %>" alt="<%= game.name %>">
+    </div>
+
+    <div class="detail-main">
+
+        <!-- LEFT -->
+        <div class="detail-left">
+
+            <div class="detail-title">
+                <%= game.name %>
+            </div>
+
+            <div class="detail-description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                This section will later display the game description from the API.
+            </div>
+
+            <!-- Screenshots -->
+            <div class="screenshots">
+
+                <h3>Screenshots</h3>
+
+                <div class="screenshot-grid">
+                    <img src="<%= game.image %>">
+                    <img src="<%= game.image %>">
+                    <img src="<%= game.image %>">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="detail-right">
+
+            <div class="purchase-box">
+
+                <div class="purchase-price">
+                    $<%= game.price %>
+                </div>
+
+                <button class="buy-button">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

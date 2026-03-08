@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Pending</title>
+<link rel="stylesheet" href="/css/pending_style.css">
+</head>
+
+<body>
+
+<div class="pending-container">
+
+    <div class="pending-card">
+
+        <div class="icon">⏳</div>
+
+        <h1>Order Pending</h1>
+
+        <p>
+            Your payment has been received.<br>
+            Your order is waiting for admin confirmation.
+        </p>
+
+        <div class="game-box">
+            <img src="<%= game.image %>" alt="game">
+            <div>
+                <h3><%= game.name %></h3>
+                <p>$<%= game.price %></p>
+            </div>
+        </div>
+
+        <div class="order-status">
+            Status: <span class="pending">Pending Approval</span>
+        </div>
+
+        <a href="/" class="home-btn">Back to Store</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

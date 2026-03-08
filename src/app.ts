@@ -18,6 +18,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api", apiRoutes);
 
 // View Routes
+
+// HOME ROUTE 
 app.get("/", (_req: Request, res: Response) => {
     res.render("home", { 
         featured: featured,
@@ -25,6 +27,54 @@ app.get("/", (_req: Request, res: Response) => {
         newGames: newGames,
         trending: trending
     });
+});
+
+// DETAIL ROUTE 
+app.get("/detail", (_req: Request, res: Response) => {
+
+    const game = {
+        name: "Sample Game",
+        price: 29.99,
+        image: "/images/sample.jpg"
+    };
+
+    res.render("detail", { game });
+});
+
+// PAYMENT ROUTE 
+app.get("/payment", (_req: Request, res: Response) => {
+
+    const game = {
+        name: "MENACE",
+        price: 599,
+        image: "/images/menace.jpg"
+    };
+
+    res.render("payment", { game });
+});
+
+// CONFIRMED ROUTE
+app.get("/success", (_req: Request, res: Response) => {
+
+    const game = {
+        name: "MENACE",
+        price: 599,
+        image: "/images/menace.jpg"
+    };
+
+    res.render("success", { game });
+});
+
+// PENDNG ROUTE
+app.get("/pending", (_req: Request, res: Response) => {
+
+    const game = {
+        name: "MENACE",
+        price: 599,
+        image: "/images/menace.jpg"
+    };
+
+    res.render("pending", { game });
 });
 
 // Health check endpoint

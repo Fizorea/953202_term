@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="/css/payment_style.css">
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <!-- LEFT SIDE -->
+    <div class="payment-methods">
+
+        <h2>Payment</h2>
+
+        <div class="method">
+            <input type="radio" name="payment">
+            <span>Epic Wallet</span>
+        </div>
+
+        <div class="method">
+            <input type="radio" name="payment">
+            <span>Credit / Debit Card</span>
+        </div>
+
+        <div class="method">
+            <input type="radio" name="payment">
+            <span>PayPal</span>
+        </div>
+
+        <div class="method">
+            <input type="radio" name="payment">
+            <span>Razer Gold Wallet</span>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="order-summary">
+
+        <h3>Order Summary</h3>
+
+        <div class="game-info">
+            <img src="<%= game.image %>" class="game-img">
+            <div>
+                <h4><%= game.name %></h4>
+                <p>$<%= game.price %></p>
+            </div>
+        </div>
+
+        <div class="price-row">
+            <span>Price</span>
+            <span>$<%= game.price %></span>
+        </div>
+
+        <div class="price-row">
+            <span>VAT (7%)</span>
+            <span>$<%= (game.price * 0.07).toFixed(2) %></span>
+        </div>
+
+        <hr>
+
+        <div class="price-row total">
+            <span>Total</span>
+            <span>$<%= (game.price * 1.07).toFixed(2) %></span>
+        </div>
+
+        <button class="buy-btn">Place Order</button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
