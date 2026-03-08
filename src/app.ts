@@ -41,16 +41,74 @@ app.get("/detail", (_req: Request, res: Response) => {
     res.render("detail", { game });
 });
 
-// PAYMENT ROUTE 
-app.get("/payment", (_req: Request, res: Response) => {
-
-    const game = {
+// CART ROUTE
+// CART
+let cart = [
+    {
         name: "MENACE",
         price: 599,
         image: "/images/menace.jpg"
-    };
+    },
+    {
+        name: "Cyberpunk 2077",
+        price: 899,
+        image: "/images/cyberpunk.jpg"
+    }
+];
 
-    res.render("payment", { game });
+/* ---------------- CART PAGE ---------------- */
+
+app.get("/cart", (_req: Request, res: Response) => {
+
+    const subtotal = cart.reduce((sum, game) => sum + game.price, 0);
+
+    res.render("cart", {
+        cart,
+        subtotal
+    });
+
+});
+
+/* ---------------- REMOVE ITEM ---------------- */
+
+app.get("/cart/remove/:index", (req: Request, res: Response) => {
+
+    const index = parseInt(req.params.index);
+
+    if (!isNaN(index)) {
+        cart.splice(index, 1);
+    }
+
+    res.redirect("/cart");
+
+});
+
+// PAYMENT ROUTE 
+app.get("/payment", (_req: Request, res: Response) => {
+
+    const cart = [
+        {
+            name: "MENACE",
+            price: 599,
+            image: "/images/menace.jpg"
+        },
+        {
+            name: "Cyberpunk 2077",
+            price: 899,
+            image: "/images/cyberpunk.jpg"
+        }
+    ];
+
+    const subtotal = cart.reduce((sum, game) => sum + game.price, 0);
+    const vat = subtotal * 0.07;
+    const total = subtotal + vat;
+
+    res.render("payment", {
+        cart,
+        subtotal,
+        vat,
+        total
+    });
 });
 
 // CONFIRMED ROUTE

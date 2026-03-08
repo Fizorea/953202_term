@@ -14,7 +14,7 @@ body{
 
 .pending-card{
     background:#1c1c1c;
-    padding:40px;
+    padding:45px;
     border-radius:10px;
     text-align:center;
     width:420px;
@@ -22,32 +22,21 @@ body{
 }
 
 .icon{
-    font-size:55px;
-    margin-bottom:15px;
+    font-size:60px;
+    margin-bottom:20px;
 }
 
 .pending-card p{
     color:#cfcfcf;
+    line-height:1.5;
 }
 
-.game-box{
-    display:flex;
-    align-items:center;
-    gap:15px;
-    margin:25px 0;
-    background:#262626;
-    padding:15px;
-    border-radius:8px;
-}
-
-.game-box img{
-    width:60px;
-    border-radius:6px;
-}
-
-.order-status{
-    margin-top:10px;
+.status-box{
+    margin-top:25px;
     margin-bottom:20px;
+    padding:12px;
+    background:#262626;
+    border-radius:6px;
 }
 
 .pending{
@@ -55,9 +44,14 @@ body{
     font-weight:bold;
 }
 
+.note{
+    font-size:14px;
+    color:#9e9e9e;
+}
+
 .home-btn{
     display:inline-block;
-    margin-top:10px;
+    margin-top:25px;
     padding:12px 20px;
     background:#3a3a3a;
     color:white;

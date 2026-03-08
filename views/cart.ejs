@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<link rel="stylesheet" href="/css/cart_style.css">
+</head>
+
+<body>
+
+<div class="cart-container">
+
+<h1>Your Cart</h1>
+
+<% if(cart.length === 0){ %>
+
+<div class="empty-cart">
+<p>Your cart is empty</p>
+<a href="/" class="continue-btn">Continue Shopping</a>
+</div>
+
+<% } else { %>
+
+<div class="cart-list">
+
+<% cart.forEach((game, index) => { %>
+
+<div class="cart-item">
+
+<img src="<%= game.image %>" class="game-img">
+
+<div class="game-info">
+<h3><%= game.name %></h3>
+<p>$<%= game.price %></p>
+</div>
+
+<a href="/cart/remove/<%= index %>" class="remove-btn">
+Remove
+</a>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<div class="cart-summary">
+
+<div class="price-row">
+<span>Subtotal</span>
+<span>$<%= subtotal.toFixed(2) %></span>
+</div>
+
+<div class="cart-buttons">
+
+<a href="/" class="continue-btn">
+Continue Shopping
+</a>
+
+<a href="/payment" class="checkout-btn">
+Continue to Payment
+</a>
+
+</div>
+
+</div>
+
+<% } %>
+
+</div>
+
+</body>
+</html>

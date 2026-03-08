@@ -1,0 +1,5 @@
+1. Detail : กดเกมแล้วเข้าหน้า Detail ของเกมนั้น
+2. Cart : กด add to cart ละเกมเพิ่มใน cart
+3. Payment : ยังไม่มีต้องทำ
+4. Pending : Admin confirm order ละเข้าหน้า success แต่ยังไม่ต้องทำก็ได้
+5. Success : ไม่มีไรทำ

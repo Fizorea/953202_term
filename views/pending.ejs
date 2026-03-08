@@ -14,24 +14,20 @@
 
         <div class="icon">⏳</div>
 
-        <h1>Order Pending</h1>
+        <h1>Your Order is Pending</h1>
 
         <p>
-            Your payment has been received.<br>
-            Your order is waiting for admin confirmation.
+            Thank you for your purchase.<br><br>
+            Your order has been received and is currently waiting for admin confirmation.
         </p>
 
-        <div class="game-box">
-            <img src="<%= game.image %>" alt="game">
-            <div>
-                <h3><%= game.name %></h3>
-                <p>$<%= game.price %></p>
-            </div>
-        </div>
-
-        <div class="order-status">
+        <div class="status-box">
             Status: <span class="pending">Pending Approval</span>
         </div>
+
+        <p class="note">
+            Once your order is confirmed, the game will be added to your account.
+        </p>
 
         <a href="/" class="home-btn">Back to Store</a>
 
