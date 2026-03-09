@@ -1,13 +1,39 @@
-<h2>Products</h2>
+<link rel="stylesheet" href="/css/admin_style.css">
 
-<a href="/admin/products/add">Add Game</a>
+<div class="admin-navbar">
+    <div class="admin-logo">GameHub Admin</div>
 
-<ul>
-<% games.forEach((game, index) => { %>
-    <li>
-        <strong><%= game.name %></strong>
-        - $<%= game.price %>
-        <a href="/detail/<%= index %>">View</a>
-    </li>
+    <div class="admin-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/orders">Orders</a>
+        <a href="/">Store</a>
+    </div>
+</div>
+
+<div class="admin-container">
+
+<div class="admin-card">
+
+<h2>Product Management</h2>
+
+<table class="admin-table">
+
+<tr>
+    <th>Game</th>
+    <th>Price</th>
+</tr>
+
+<% games.forEach((game)=>{ %>
+
+<tr>
+    <td><%= game.name %></td>
+    <td>$<%= game.price %></td>
+</tr>
+
 <% }) %>
-</ul>
+
+</table>
+
+</div>
+
+</div>

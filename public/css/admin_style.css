@@ -1,0 +1,174 @@
+/* ===== ADMIN PAGE ===== */
+
+body{
+    margin:0;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#0e141b,#1a1f2e);
+    color:white;
+}
+
+/* NAVBAR */
+
+.admin-navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(23,29,37,0.95);
+    border-bottom:2px solid #66c0f4;
+}
+
+.admin-logo{
+    font-size:28px;
+    font-weight:800;
+    background:linear-gradient(135deg,#66c0f4,#4fa3d1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.admin-links{
+    display:flex;
+    gap:25px;
+}
+
+.admin-links a{
+    color:#c7d5e0;
+    font-weight:600;
+}
+
+.admin-links a:hover{
+    color:#66c0f4;
+}
+
+/* PAGE CONTAINER */
+
+.admin-container{
+    max-width:1000px;
+    margin:50px auto;
+}
+
+/* PANEL */
+
+.admin-panel{
+    background:#1b2838;
+    padding:25px;
+    border-radius:10px;
+    border:1px solid #1f2a35;
+}
+
+/* TABLE */
+
+.admin-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.admin-table th,
+.admin-table td{
+    padding:12px;
+    border-bottom:1px solid #2c3e50;
+    text-align:left;
+}
+
+.admin-table th{
+    color:#66c0f4;
+}
+
+/* BUTTONS */
+
+.admin-btn{
+    padding:8px 14px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.edit-btn{
+    background:#66c0f4;
+    color:black;
+}
+
+.edit-btn:hover{
+    background:#4fa3d1;
+}
+
+.delete-btn{
+    background:#a83232;
+    color:white;
+}
+
+.delete-btn:hover{
+    background:#d94343;
+}
+
+.add-btn{
+    background:#4caf50;
+    color:white;
+}
+
+.add-btn:hover{
+    background:#3e8e41;
+}
+
+/* ===== LOGIN PAGE ===== */
+
+.admin-login-wrapper{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.admin-login-card{
+    background:#1b2838;
+    padding:40px;
+    width:380px;
+    border-radius:10px;
+    border:1px solid #2c2c2c;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.admin-login-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:25px;
+    color:#66c0f4;
+}
+
+.admin-form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.admin-form label{
+    font-weight:600;
+}
+
+.admin-form input{
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #2c2c2c;
+    background:#0e141b;
+    color:white;
+}
+
+.admin-form input:focus{
+    outline:none;
+    border-color:#66c0f4;
+}
+
+.admin-login-btn{
+    margin-top:10px;
+    padding:12px;
+    background:#66c0f4;
+    border:none;
+    border-radius:6px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.admin-login-btn:hover{
+    background:#4fa3d1;
+}

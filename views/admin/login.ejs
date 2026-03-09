@@ -1,11 +1,28 @@
-<h2>Admin Login</h2>
+<link rel="stylesheet" href="/css/admin_style.css" />
 
-<form method="POST" action="/admin/login">
-    <input type="text" name="username" placeholder="Username" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Login</button>
-</form>
+<div class="admin-navbar">
+  <div class="admin-logo">GameHub Admin</div>
 
-<% if (typeof error !== "undefined") { %>
-<p style="color:red;"><%= error %></p>
-<% } %>
+  <div class="admin-links">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/products">Products</a>
+    <a href="/admin/orders">Orders</a>
+    <a href="/">Store</a>
+  </div>
+</div>
+
+<div class="admin-login-wrapper">
+  <div class="admin-login-card">
+    <div class="admin-login-title">GameHub Admin</div>
+
+    <form action="/admin/login" method="POST" class="admin-form">
+      <label>Username</label>
+      <input type="text" name="username" required />
+
+      <label>Password</label>
+      <input type="password" name="password" required />
+
+      <button class="admin-login-btn">Login</button>
+    </form>
+  </div>
+</div>

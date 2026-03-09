@@ -1,5 +1,22 @@
 <h2>Add New Game</h2>
 
+<link rel="stylesheet" href="/css/admin_style.css">
+
+<div class="admin-navbar">
+
+    <div class="admin-logo">
+        GameHub Admin
+    </div>
+
+    <div class="admin-links">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/products">Products</a>
+        <a href="/admin/orders">Orders</a>
+        <a href="/">Store</a>
+    </div>
+
+</div>
+
 <form method="POST" action="/admin/products/add">
     <input name="name" placeholder="Game Name">
     <input name="price" placeholder="Price">
