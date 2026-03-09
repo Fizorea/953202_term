@@ -172,3 +172,95 @@ body{
 .admin-login-btn:hover{
     background:#4fa3d1;
 }
+
+body{
+background:#0e141b;
+font-family:Arial;
+color:white;
+margin:0;
+}
+
+.admin-container{
+max-width:1100px;
+margin:60px auto;
+}
+
+.admin-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.add-game-btn{
+background:#66c0f4;
+padding:12px 18px;
+border-radius:6px;
+font-weight:700;
+text-decoration:none;
+color:black;
+}
+
+.add-game-btn:hover{
+background:#4fa3d1;
+}
+
+.admin-table{
+width:100%;
+border-collapse:collapse;
+background:#1b2838;
+}
+
+.admin-table th,
+.admin-table td{
+padding:14px;
+border-bottom:1px solid #2c2c2c;
+}
+
+.admin-form{
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:500px;
+}
+
+.admin-form input,
+.admin-form select{
+padding:10px;
+border-radius:6px;
+border:1px solid #2c2c2c;
+background:#121212;
+color:white;
+}
+
+.admin-btn{
+padding:12px;
+background:#66c0f4;
+border:none;
+border-radius:6px;
+font-weight:700;
+cursor:pointer;
+}
+
+.delete-btn{
+background:#a83232;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.category-manager{
+margin-top:25px;
+background:#1b2838;
+padding:15px;
+border-radius:8px;
+}
+
+.category-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}

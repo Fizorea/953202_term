@@ -250,6 +250,9 @@ app.use((req: Request, res: Response) => {
     });
 });
 
+/* ADMIN ROUTES */
+app.use("/admin", adminRoutes);
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
     console.log(`API running on http://localhost:${PORT}/api`);
