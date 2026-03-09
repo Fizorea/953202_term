@@ -1,0 +1,13 @@
+<h2>Products</h2>
+
+<a href="/admin/products/add">Add Game</a>
+
+<ul>
+<% games.forEach((game, index) => { %>
+    <li>
+        <strong><%= game.name %></strong>
+        - $<%= game.price %>
+        <a href="/detail/<%= index %>">View</a>
+    </li>
+<% }) %>
+</ul>

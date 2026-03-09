@@ -6,6 +6,7 @@ import newGames from "./data/new.json";
 import trending from "./data/trending.json";
 import games from "./data/games.json";
 import apiRoutes from "./routes/api";
+import adminRoutes from "./routes/adminRoutes";
 
 // Extend session interface
 declare module 'express-session' {
@@ -33,6 +34,7 @@ app.use(session({
 
 // API Routes
 app.use("/api", apiRoutes);
+app.use("/admin", adminRoutes);
 
 // Cart API Routes
 app.post("/api/cart/add", (req: Request, res: Response) => {
