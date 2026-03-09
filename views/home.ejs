@@ -164,30 +164,31 @@ document.querySelectorAll(".carousel-container").forEach(container => {
     const prevBtn = container.querySelector(".carousel-arrow.left");
     const nextBtn = container.querySelector(".carousel-arrow.right");
 
-    const visibleCards = 3;
-    const totalCards = cards.length;
-
     let index = 0;
+    const visibleCards = 3;
 
     function update() {
-        const cardWidth = cards[0].offsetWidth + 50;
-        track.style.transform = `translateX(-${index * cardWidth}px)`;
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = parseInt(getComputedStyle(track).gap) || 20;
+        const move = cardWidth + gap;
+
+        track.style.transform = `translateX(-${index * move}px)`;
     }
 
     nextBtn.addEventListener("click", () => {
-        if (index >= totalCards - visibleCards) {
-            index = 0; // loop to start
+        if (index < cards.length - visibleCards) {
+            index++;
         } else {
-            index += visibleCards;
+            index = 0;
         }
         update();
     });
 
     prevBtn.addEventListener("click", () => {
-        if (index <= 0) {
-            index = totalCards - visibleCards; // loop to end
+        if (index > 0) {
+            index--;
         } else {
-            index -= visibleCards;
+            index = cards.length - visibleCards;
         }
         update();
     });
