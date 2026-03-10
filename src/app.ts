@@ -224,6 +224,101 @@ app.get("/pending", (req: Request, res: Response) => {
     res.render("pending", { cart });
 });
 
+// WISHLIST ROUTE
+app.get("/wishlist", (_req, res) => {
+
+    const wishlist = [
+        {
+            index: 1,
+            name: "Cyberpunk 2077",
+            price: 899,
+            image: "/images/cyberpunk.jpg"
+        },
+        {
+            index: 2,
+            name: "MENACE",
+            price: 599,
+            image: "/images/menace.jpg"
+        }
+    ];
+
+    res.render("wishlist", { wishlist });
+});
+
+// LIBRARY ROUTE
+app.get("/library", (_req, res) => {
+
+const library = [
+{
+name:"Cyberpunk 2077",
+image:"/images/cyberpunk.jpg"
+},
+{
+name:"MENACE",
+image:"/images/menace.jpg"
+},
+{
+name:"Minecraft",
+image:"/images/minecraft.jpg"
+}
+];
+
+res.render("library",{ library });
+
+});
+
+// PROFILE ROUTE
+app.get("/profile", (_req, res) => {
+
+const user = {
+username: "Player123",
+about: "I love RPG and open world games."
+};
+
+const games = [
+{
+name: "Cyberpunk 2077",
+image: "/images/cyberpunk.jpg"
+},
+{
+name: "MENACE",
+image: "/images/menace.jpg"
+}
+];
+
+res.render("profile", { user, games });
+
+});
+
+// SEARCH ROUTE
+app.get("/search", (req, res) => {
+
+const query = req.query.q || "";
+
+const results = [
+{
+index:1,
+name:"Resident Evil 4",
+price:1090,
+image:"/images/re4.jpg",
+releaseDate:"25 Jan 2019"
+},
+{
+index:2,
+name:"Dead by Daylight",
+price:399,
+image:"/images/dbd.jpg",
+releaseDate:"15 Jun 2016"
+}
+];
+
+res.render("search",{
+query,
+results
+});
+
+});
+
 // Complete order route
 app.post("/complete-order", (req: Request, res: Response) => {
     // In a real app, this would process payment and save order to database

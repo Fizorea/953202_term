@@ -15,11 +15,10 @@
     <div class="navbar">
         <div class="logo">GameHub</div>
         <div class="nav-links">
-            <a href="#">Library</a>
-            <a href="#">Wishlist</a>
-            <a href="#">Support</a>
+            <a href="/library">Library</a>
+            <a href="/wishlist">Wishlist</a>
+            <a href="/cart">Cart</a>
             <a href="#">Profile</a>
-            <a href="/cart">Cart<% if(cartCount > 0) { %> (<%= cartCount %>)<% } %></a>
         </div>
     </div>
 
@@ -40,11 +39,20 @@
             <img src="<%= game.image %>" alt="<%= game.name %>">
         </div>
 
-        <div class="hero-right">
-            <h1><%= game.name %></h1>
-            <div class="hero-price">$<%= game.price %></div>
-            <button class="buy-btn">Add to cart</button>
-        </div>
+       <div class="hero-right">
+    <h1><%= game.name %></h1>
+    <div class="hero-price">$<%= game.price %></div>
+
+    <div class="hero-buttons">
+        <form action="/cart/add/<%= game.index %>" method="POST">
+            <button class="buy-btn">Add to Cart</button>
+        </form>
+
+        <form action="/wishlist/add/<%= game.index %>" method="POST">
+            <button class="wishlist-btn">♡ Wishlist</button>
+        </form>
+    </div>
+</div>
     </div>
     </a>
 <% }) %>
@@ -68,9 +76,15 @@
                         <img src="<%= game.image %>" alt="<%= game.name %>" />
                     </div>
                     <div class="game-info">
-                        <h4><%= game.name %></h4>
-                        <div class="price">$<%= game.price %></div>
-                    </div>
+    <h4><%= game.name %></h4>
+    <div class="price">$<%= game.price %></div>
+
+    <div class="card-buttons">
+        <form action="/wishlist/add/<%= game.index %>" method="POST">
+            <button class="wishlist-btn">♡ Wishlist</button>
+        </form>
+    </div>
+</div>
                 </div>
                 </a>
             <% }) %>
@@ -95,9 +109,15 @@
                         <img src="<%= game.image %>" alt="<%= game.name %>">
                     </div>
                     <div class="game-info">
-                        <h4><%= game.name %></h4>
-                        <div class="price">$<%= game.price %></div>
-                    </div>
+    <h4><%= game.name %></h4>
+    <div class="price">$<%= game.price %></div>
+
+    <div class="card-buttons">
+        <form action="/wishlist/add/<%= game.index %>" method="POST">
+            <button class="wishlist-btn">♡ Wishlist</button>
+        </form>
+    </div>
+</div>
                 </div>
                 </a>
             <% }) %>
@@ -122,9 +142,15 @@
                         <img src="<%= game.image %>" alt="<%= game.name %>">
                     </div>
                     <div class="game-info">
-                        <h4><%= game.name %></h4>
-                        <div class="price">$<%= game.price %></div>
-                    </div>
+    <h4><%= game.name %></h4>
+    <div class="price">$<%= game.price %></div>
+
+    <div class="card-buttons">
+        <form action="/wishlist/add/<%= game.index %>" method="POST">
+            <button class="wishlist-btn">♡ Wishlist</button>
+        </form>
+    </div>
+</div>
                 </div>
                 </a>
             <% }) %>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library - GameHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/css/home_style.css">
+<link rel="stylesheet" href="/css/library_style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div class="logo">GameHub</div>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="/library">Library</a>
+<a href="/wishlist">Wishlist</a>
+<a href="/cart">Cart</a>
+<a href="#">Profile</a>
+</div>
+</div>
+
+<div class="library-container">
+
+<!-- LEFT GAME LIST -->
+
+<div class="library-sidebar">
+
+<div class="library-title">Game List</div>
+
+<div class="game-list">
+
+<% if(library && library.length > 0){ %>
+
+<% library.forEach(function(game){ %>
+
+<div class="game-item">
+
+<img src="<%= game.image %>">
+
+<span><%= game.name %></span>
+
+</div>
+
+<% }) %>
+
+<% } else { %>
+
+<p>No games in library</p>
+
+<% } %>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT GAME INFO -->
+
+<div class="library-main">
+
+<div class="game-banner">
+Game Logo / Thumbnail
+</div>
+
+<div class="game-controls">
+
+<button class="play-btn">Play</button>
+
+<div class="game-option">Playtime</div>
+
+<div class="game-option">Last Played</div>
+
+</div>
+
+<div class="game-option" style="width:120px;margin-bottom:20px;">
+Option
+</div>
+
+<div class="update-log">
+Update Log / Info
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

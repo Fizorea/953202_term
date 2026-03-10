@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search - GameHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/css/home_style.css">
+<link rel="stylesheet" href="/css/search_style.css">
+
+
+<style>
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div class="logo">GameHub</div>
+
+<div class="nav-links">
+<a href="/">Store</a>
+<a href="/library">Library</a>
+<a href="/wishlist">Wishlist</a>
+<a href="">Cart</a>
+<a href="/profile">Profile</a>
+</div>
+</div>
+
+
+<div class="search-container">
+
+<!-- SEARCH BAR -->
+
+<form class="search-bar" action="/search" method="GET">
+
+<input
+type="text"
+name="q"
+placeholder="Search games..."
+value="<%= query || '' %>"
+>
+
+<button type="submit">Search</button>
+
+</form>
+
+
+<!-- RESULTS -->
+
+<div class="result-list">
+
+<% if(results && results.length > 0){ %>
+
+<% results.forEach(function(game){ %>
+
+<a href="/detail/<%= game.index %>" style="text-decoration:none;color:inherit;">
+
+<div class="result-item">
+
+<img class="result-img" src="<%= game.image %>" alt="<%= game.name %>">
+
+<div class="result-info">
+
+<div class="result-title"><%= game.name %></div>
+
+<div class="result-date"><%= game.releaseDate || "" %></div>
+
+</div>
+
+<div class="result-price">
+$<%= game.price %>
+</div>
+
+</div>
+
+</a>
+
+<% }) %>
+
+<% } else { %>
+
+<p>No results found.</p>
+
+<% } %>
+
+</div>
+
+</div>
+
+</body>
+</html>

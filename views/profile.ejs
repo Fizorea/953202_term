@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile - GameHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/css/home_style.css">
+<link rel="stylesheet" href="/css/profile_style.css">
+
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<div class="logo">GameHub</div>
+
+<div class="nav-links">
+<a href="/">Store</a>
+<a href="/library">Library</a>
+<a href="/wishlist">Wishlist</a>
+<a href="/cart">Cart</a>
+<a href="/profile">Profile</a>
+</div>
+</div>
+
+
+<div class="profile-container">
+
+<!-- PROFILE TOP -->
+
+<div class="profile-top">
+
+<div class="profile-picture">
+Profile Picture
+</div>
+
+<div class="profile-info">
+
+<div class="username-box">
+<%= user.username %>
+</div>
+
+<div class="about-box">
+<%= user.about %>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- OWNED GAMES -->
+
+<div class="owned-section">
+
+<div class="owned-title">Games Owned</div>
+
+<div class="owned-games">
+
+<% if(games && games.length > 0){ %>
+
+<% games.forEach(function(game){ %>
+
+<div class="owned-card">
+
+<img src="<%= game.image %>">
+
+<span><%= game.name %></span>
+
+</div>
+
+<% }) %>
+
+<% } else { %>
+
+<p>No games owned.</p>
+
+<% } %>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

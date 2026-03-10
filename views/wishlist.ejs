@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wishlist - GameHub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="/css/home_style.css">
+
+<style>
+.wishlist-container{
+    max-width:1100px;
+    margin:60px auto;
+}
+
+.wishlist-item{
+    display:flex;
+    align-items:center;
+    background:#1b2838;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #2a475e;
+}
+
+.wishlist-img{
+    width:260px;
+    height:140px;
+    object-fit:cover;
+}
+
+.wishlist-info{
+    flex:1;
+    padding:20px;
+}
+
+.wishlist-title{
+    font-size:20px;
+    font-weight:600;
+}
+
+.wishlist-price{
+    color:#66c0f4;
+    margin-top:5px;
+}
+
+.remove-btn{
+    margin-right:20px;
+    padding:8px 14px;
+    background:#2a2f3a;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background:#3b4252;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">GameHub</div>
+
+    <div class="nav-links">
+        <a href="/">Store</a>
+        <a href="/wishlist">Wishlist</a>
+        <a href="/cart">Cart</a>
+        <a href="/profile">Profile</a>
+    </div>
+</div>
+
+
+<div class="wishlist-container">
+
+<h2>Your Wishlist</h2>
+
+<% if (!wishlist || wishlist.length === 0) { %>
+
+<p style="opacity:0.6;">Your wishlist is empty.</p>
+
+<% } else { %>
+
+<% wishlist.forEach(function(game){ %>
+
+<div class="wishlist-item">
+
+<a href="/detail/<%= game.index %>">
+<img class="wishlist-img" src="<%= game.image %>" alt="<%= game.name %>">
+</a>
+
+<div class="wishlist-info">
+<div class="wishlist-title"><%= game.name %></div>
+<div class="wishlist-price">$<%= game.price %></div>
+</div>
+
+<button class="remove-btn">Remove</button>
+
+</div>
+
+<% }) %>
+
+<% } %>
+
+</div>
+
+</body>
+</html>

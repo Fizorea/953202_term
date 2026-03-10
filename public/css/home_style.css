@@ -195,6 +195,12 @@ a {
   right: 10px;
 }
 
+.hero-buttons{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+}
+
 .buy-btn {
   padding: 14px 32px;
   background: linear-gradient(135deg, #66c0f4 0%, #4fa3d1 100%);
@@ -406,4 +412,20 @@ a {
 
 .carousel-arrow.right {
   right: 10px; /* inside container */
+}
+
+.wishlist-btn{
+  padding:14px 20px;
+  background:#2a2f3a;
+  color:#ddd;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.2s;
+  font-weight:600;
+}
+
+.wishlist-btn:hover{
+  background:#3b4252;
+  color:white;
 }
