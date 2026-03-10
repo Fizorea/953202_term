@@ -1,28 +1,52 @@
-<link rel="stylesheet" href="/css/admin_style.css" />
+<!DOCTYPE html>
+<html lang="en">
 
-<div class="admin-navbar">
-  <div class="admin-logo">GameHub Admin</div>
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
 
-  <div class="admin-links">
-    <a href="/admin/dashboard">Dashboard</a>
-    <a href="/admin/products">Products</a>
-    <a href="/admin/orders">Orders</a>
-    <a href="/">Store</a>
-  </div>
+<link rel="stylesheet" href="/css/home_style.css">
+<link rel="stylesheet" href="/css/admin_style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">GameHub</div>
+
+<div class="nav-links">
+<a href="/">Store</a>
 </div>
+</div>
+
 
 <div class="admin-login-wrapper">
-  <div class="admin-login-card">
-    <div class="admin-login-title">GameHub Admin</div>
 
-    <form action="/admin/login" method="POST" class="admin-form">
-      <label>Username</label>
-      <input type="text" name="username" required />
+<div class="admin-login-card">
 
-      <label>Password</label>
-      <input type="password" name="password" required />
-
-      <button class="admin-login-btn">Login</button>
-    </form>
-  </div>
+<div class="admin-login-title">
+GameHub Admin
 </div>
+
+<form action="/admin/login" method="POST" class="admin-form">
+
+<label>Username</label>
+<input type="text" name="username" required>
+
+<label>Password</label>
+<input type="password" name="password" required>
+
+<button class="admin-login-btn">
+Login
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

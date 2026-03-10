@@ -1,19 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Add Game</title>
+
+<link rel="stylesheet" href="/css/home_style.css">
 <link rel="stylesheet" href="/css/admin_style.css">
 
-<div class="admin-navbar">
+</head>
 
-    <div class="admin-logo">
-        GameHub Admin
-    </div>
+<body>
 
-    <div class="admin-links">
-        <a href="/admin/dashboard">Dashboard</a>
-        <a href="/admin/products">Products</a>
-        <a href="/admin/orders">Orders</a>
-        <a href="/">Store</a>
-    </div>
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">GameHub</div>
 
+<div class="nav-links">
+<a href="/">Store</a>
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/products">Products</a>
+<a href="/admin/orders">Orders</a>
+<a href="/cart">Cart</a>
 </div>
+</div>
+
 
 <div class="admin-container">
 
@@ -31,8 +42,6 @@ class="admin-form"
 
 <label>Price</label>
 <input type="number" name="price" required>
-
-<!-- CATEGORY -->
 
 <label>Category</label>
 
@@ -53,7 +62,6 @@ required
 
 </datalist>
 
-<!-- CATEGORY MANAGEMENT -->
 
 <div class="category-manager">
 
@@ -65,10 +73,7 @@ required
 
 <span><%= category %></span>
 
-<form
-action="/admin/categories/delete/<%= category %>"
-method="POST"
->
+<form action="/admin/categories/delete/<%= category %>" method="POST">
 
 <button class="delete-btn">
 Delete
@@ -81,6 +86,7 @@ Delete
 <% }) %>
 
 </div>
+
 
 <label>Game Image</label>
 <input type="file" name="image">
@@ -95,3 +101,6 @@ Add Game
 </form>
 
 </div>
+
+</body>
+</html>

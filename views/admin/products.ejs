@@ -1,19 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Admin - Products</title>
+
+<link rel="stylesheet" href="/css/home_style.css">
 <link rel="stylesheet" href="/css/admin_style.css">
 
-<div class="admin-navbar">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
 
-    <div class="admin-logo">
-        GameHub Admin
-    </div>
+<body>
 
-    <div class="admin-links">
-        <a href="/admin/dashboard">Dashboard</a>
-        <a href="/admin/products">Products</a>
-        <a href="/admin/orders">Orders</a>
-        <a href="/">Store</a>
-    </div>
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">GameHub</div>
 
+<div class="nav-links">
+<a href="/">Store</a>
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/products">Products</a>
+<a href="/admin/orders">Orders</a>
+<a href="/cart">Cart</a>
 </div>
+</div>
+
 
 <div class="admin-container">
 
@@ -25,7 +37,18 @@
 + Add Game
 </a>
 
+<select id="categoryFilter">
+
+<option value="all">All Categories</option>
+
+<% categories?.forEach(category => { %>
+<option value="<%= category %>"><%= category %></option>
+<% }) %>
+
+</select>
+
 </div>
+
 
 <table class="admin-table">
 
@@ -33,13 +56,13 @@
 <th>Image</th>
 <th>Name</th>
 <th>Price</th>
-<th>Category</th>
+<th>Categories</th>
 <th>Actions</th>
 </tr>
 
 <% games.forEach(game => { %>
 
-<tr>
+<tr data-category="<%= (game.categories || [game.category]).join(',') %>">
 
 <td>
 <% if(game.image){ %>
@@ -51,16 +74,27 @@
 
 <td>$<%= game.price %></td>
 
-<td><%= game.category %></td>
+<td><%= (game.categories || [game.category]).join(", ") %></td>
 
 <td>
 
-<form action="/admin/products/delete/<%= game.id %>" method="POST">
+<button 
+class="edit-btn openEditBtn"
 
-<button class="delete-btn">
-Delete
+data-id="<%= game.id %>"
+data-name="<%= game.name %>"
+data-price="<%= game.price %>"
+data-categories="<%= (game.categories || [game.category]).join(', ') %>"
+data-trending="<%= game.trending %>"
+data-recommended="<%= game.recommended %>"
+data-new="<%= game.newGame %>"
+
+>
+Edit
 </button>
 
+<form action="/admin/products/delete/<%= game.id %>" method="POST">
+<button class="delete-btn">Delete</button>
 </form>
 
 </td>
@@ -72,3 +106,133 @@ Delete
 </table>
 
 </div>
+
+
+<!-- CATEGORY FILTER -->
+
+<script>
+
+const filter = document.getElementById("categoryFilter");
+
+filter.addEventListener("change", () => {
+
+const rows = document.querySelectorAll("table tr[data-category]");
+const selected = filter.value;
+
+rows.forEach(row => {
+
+const categories = row.dataset.category.split(",");
+
+if(selected === "all" || categories.includes(selected)){
+row.style.display = "";
+}else{
+row.style.display = "none";
+}
+
+});
+
+});
+
+</script>
+
+
+
+<!-- EDIT MODAL -->
+
+<div id="editModal" class="modal">
+
+<div class="modal-content">
+
+<h2>Edit Game</h2>
+
+<form id="editForm" method="POST">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" name="name" id="editName">
+</div>
+
+<div class="form-group">
+<label>Price</label>
+<input type="number" step="0.01" name="price" id="editPrice">
+</div>
+
+<div class="form-group">
+<label>Categories (comma separated)</label>
+<input type="text" name="categories" id="editCategories">
+</div>
+
+<div class="form-group toggle-group">
+
+<label>
+<input type="checkbox" name="trending" id="editTrending">
+Trending
+</label>
+
+<label>
+<input type="checkbox" name="recommended" id="editRecommended">
+Recommended
+</label>
+
+<label>
+<input type="checkbox" name="newGame" id="editNew">
+New Game
+</label>
+
+</div>
+
+</div>
+
+<div class="modal-buttons">
+
+<button type="submit">Update</button>
+
+<button type="button" onclick="closeModal()">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* OPEN EDIT MODAL */
+
+document.querySelectorAll(".openEditBtn").forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+document.getElementById("editModal").style.display = "block";
+
+document.getElementById("editName").value = btn.dataset.name;
+document.getElementById("editPrice").value = btn.dataset.price;
+document.getElementById("editCategories").value = btn.dataset.categories;
+
+document.getElementById("editTrending").checked = btn.dataset.trending === "true";
+document.getElementById("editRecommended").checked = btn.dataset.recommended === "true";
+document.getElementById("editNew").checked = btn.dataset.new === "true";
+
+document.getElementById("editForm").action = "/admin/products/edit/" + btn.dataset.id;
+
+});
+
+});
+
+
+function closeModal(){
+document.getElementById("editModal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
